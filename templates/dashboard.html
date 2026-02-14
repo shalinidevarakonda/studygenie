@@ -1,10 +1,129 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard</title>
+    <title>StudyGenie Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-custom {
+            border-radius: 25px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .output-box {
+            white-space: pre-wrap;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Your Study Plan</h2>
-    <pre>{{ plan }}</pre>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card p-4">
+
+                <h2 class="text-center mb-4">📚 StudyGenie Smart Dashboard</h2>
+
+                <!-- STUDY PLAN SECTION -->
+                <h5>Generate Study Plan</h5>
+                <form action="/generate" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Enter Your Syllabus</label>
+                        <textarea name="syllabus" class="form-control" rows="4"
+                            placeholder="Example:
+Data Structures
+Operating Systems
+DBMS
+Computer Networks" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Hours Per Day</label>
+                        <input type="number" name="time" class="form-control"
+                            placeholder="Example: 3" required>
+                    </div>
+
+                    <button class="btn btn-primary btn-custom w-100">
+                        Generate Study Plan
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <!-- QUIZ SECTION -->
+                <h5>Generate Quiz</h5>
+                <form action="/quiz" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Enter Topic</label>
+                        <input type="text" name="topic" class="form-control"
+                            placeholder="Example: Data Structures" required>
+                    </div>
+
+                    <button class="btn btn-success btn-custom w-100">
+                        Generate Quiz
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <!-- SUBMIT ANSWERS -->
+                <h5>Submit Quiz Answers</h5>
+                <form action="/submit-quiz" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Enter Answers (Example: B,C,A)</label>
+                        <input type="text" name="answers" class="form-control"
+                            placeholder="B,C,A" required>
+                    </div>
+
+                    <button class="btn btn-info btn-custom w-100">
+                        Submit Answers
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <!-- PROGRESS BUTTON -->
+                <a href="/progress" class="btn btn-dark btn-custom w-100">
+                    View Progress Chart 📊
+                </a>
+
+                <hr class="my-4">
+
+                <!-- OUTPUT SECTION -->
+                {% if plan %}
+                <h5>📌 Output</h5>
+                <div class="output-box mt-2">
+                    {{ plan }}
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>
